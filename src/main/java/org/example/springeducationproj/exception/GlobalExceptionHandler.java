@@ -34,4 +34,13 @@ public class GlobalExceptionHandler{
 
         return ResponseEntity.badRequest().body(errors);
     }
+
+    @ExceptionHandler(UserAlreadyExistsExeption.class)
+    public ResponseEntity<String> handleValidation(
+            UserAlreadyExistsExeption existsExeption
+    ){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(existsExeption.getMessage());
+    }
 }
